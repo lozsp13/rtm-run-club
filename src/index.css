@@ -129,8 +129,12 @@
   transform: scaleY(1);
 }
 
-.race-card > * {
+.race-card > *:not(.absolute) {
   position: relative;
+  z-index: 1;
+}
+
+.race-card > .absolute {
   z-index: 1;
 }
 

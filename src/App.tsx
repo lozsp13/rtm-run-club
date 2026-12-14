@@ -31,7 +31,7 @@ export default function App() {
     <main className="overflow-hidden bg-[#f3f2ed] text-[#0a0a0a]">
       <header className="fixed inset-x-0 top-0 z-50 border-b border-white/20 bg-black/90 text-white backdrop-blur-md">
         <div className="mx-auto flex h-[72px] max-w-[1500px] items-center justify-between px-5 md:px-10">
-          <a href="#top" className="flex h-[62px] items-center" aria-label="RTM Run Club — início">
+          <a href="#top" className="flex h-[62px] items-center" aria-label="RTM Run Club, início">
             <img src={`${base}assets/rtm-logo-light.png`} alt="RTM Run Club" className="w-[98px]" />
           </a>
           <nav className="hidden items-center gap-8 text-[11px] font-bold tracking-[.18em] lg:flex">
@@ -41,7 +41,7 @@ export default function App() {
             <a className="nav-link" href="#sobre">SOBRE NÓS</a>
           </nav>
           <div className="flex items-center gap-5">
-            <button onClick={scrollToJoin} className="hidden bg-accent px-5 py-3 text-[11px] font-black tracking-[.14em] text-black transition hover:bg-white sm:block">
+            <button onClick={scrollToJoin} className="hidden bg-accent px-5 py-3 text-[11px] font-bold tracking-[.14em] text-black transition hover:bg-white sm:block">
               CORRA COM A GENTE
             </button>
             <button
@@ -76,20 +76,20 @@ export default function App() {
             <span className="h-2 w-2 animate-pulse rounded-full bg-accent" />
             SÃO PAULO · DESDE 2026
           </div>
-          <h1 className="max-w-[900px] text-[clamp(5.3rem,14vw,13.5rem)] leading-[.72] tracking-[-.035em]">
+          <h1 className="max-w-[900px] text-[clamp(5.3rem,14vw,13.5rem)] leading-[.86] tracking-[-.035em]">
             Your<br />Pace<br /><span className="text-outline">No matter.</span>
           </h1>
           <div className="mt-10 grid max-w-3xl gap-8 border-t border-white/30 pt-6 sm:grid-cols-[1fr_auto] sm:items-end">
             <p className="max-w-xl text-base font-medium leading-relaxed text-zinc-200 md:text-lg">
               Não é sobre correr mais rápido. É sobre não correr sozinho. Um clube para suar, criar histórias e encontrar sua próxima pessoa favorita.
             </p>
-            <button onClick={scrollToJoin} className="group flex items-center gap-5 text-left text-xs font-black tracking-[.15em] text-accent">
+            <button onClick={scrollToJoin} className="group flex items-center gap-5 text-left text-xs font-bold tracking-[.15em] text-accent">
               ENTRAR NO CLUBE <span className="grid h-11 w-11 place-items-center rounded-full border border-accent transition group-hover:bg-accent group-hover:text-black"><Arrow /></span>
             </button>
           </div>
         </div>
         <div className="ticker absolute bottom-0 flex w-full overflow-hidden border-y border-white/20 bg-accent py-3 text-black">
-          <div className="ticker-content flex min-w-max items-center gap-8 text-sm font-black tracking-[.16em]">
+          <div className="ticker-content flex min-w-max items-center gap-8 text-sm font-bold tracking-[.16em]">
             <span>CORRA JUNTO</span><b>✦</b><span>CHEGUE JUNTO</span><b>✦</b><span>SEM PACE MÍNIMO</span><b>✦</b><span>TODA TERÇA</span><b>✦</b>
             <span>CORRA JUNTO</span><b>✦</b><span>CHEGUE JUNTO</span><b>✦</b><span>SEM PACE MÍNIMO</span><b>✦</b><span>TODA TERÇA</span><b>✦</b>
           </div>
@@ -100,7 +100,7 @@ export default function App() {
         <div className="mx-auto max-w-[1500px]">
           <SectionLabel number="01">AGENDA / MAIO 2025</SectionLabel>
           <div className="mb-12 flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
-            <h2 className="max-w-4xl text-[clamp(4rem,9vw,8.5rem)] leading-[.78]">TREINOS<br />DO MÊS</h2>
+            <h2 className="max-w-4xl text-[clamp(4rem,9vw,8.5rem)] leading-[.88]">TREINOS<br />DO MÊS</h2>
             <p className="max-w-sm text-sm leading-relaxed text-zinc-600">
               Chegue como você é. A gente divide os grupos por ritmo e ninguém fica para trás. Só precisa aparecer.
             </p>
@@ -113,7 +113,7 @@ export default function App() {
                   <span className="text-[10px] font-bold tracking-widest text-zinc-500">{training.week}</span>
                 </div>
                 <div>
-                  <p className="text-xl font-black tracking-tight md:text-3xl">{training.title}</p>
+                  <p className="text-xl font-bold md:text-3xl">{training.title}</p>
                   <p className="mt-1 text-[10px] font-bold tracking-[.12em] text-zinc-500">{training.detail}</p>
                 </div>
                 <div className="hidden md:block">
@@ -124,7 +124,7 @@ export default function App() {
                   <span className="hidden font-mono text-xs font-bold sm:block">{training.time}</span>
                   <span className="grid h-10 w-10 place-items-center rounded-full border border-black transition group-hover:rotate-[-45deg] group-hover:bg-black group-hover:text-white"><Arrow /></span>
                 </div>
-                {index === 2 && <span className="col-span-3 -mt-2 w-max rotate-[-2deg] bg-black px-2 py-1 text-[9px] font-black tracking-[.12em] text-accent md:col-start-2 md:col-span-1">DEPOIS TEM CERVEJA ↗</span>}
+                {index === 2 && <span className="col-span-3 -mt-2 w-max rotate-[-2deg] bg-black px-2 py-1 text-[9px] font-bold tracking-[.12em] text-accent md:col-start-2 md:col-span-1">DEPOIS TEM CERVEJA ↗</span>}
               </article>
             ))}
           </div>
@@ -135,9 +135,9 @@ export default function App() {
         <div className="mx-auto max-w-[1500px]">
           <SectionLabel number="02" dark>RACE CALENDAR / 2025</SectionLabel>
           <div className="mb-14 flex flex-col justify-between gap-7 md:flex-row md:items-end">
-            <h2 className="text-[clamp(4rem,9vw,8.5rem)] leading-[.78]">PRÓXIMAS<br /><span className="text-outline-white">PROVAS</span></h2>
+            <h2 className="text-[clamp(4rem,9vw,8.5rem)] leading-[.88]">PRÓXIMAS<br /><span className="text-outline-white">PROVAS</span></h2>
             <div className="max-w-xs border-l border-accent pl-5">
-              <p className="text-xs font-bold leading-relaxed text-zinc-300">ESCOLHA O DESAFIO. A GENTE FAZ O RESTO JUNTO — TREINO, CARONA E GRITO NA CHEGADA.</p>
+              <p className="text-xs font-bold leading-relaxed text-zinc-300">ESCOLHA O DESAFIO. A GENTE FAZ O RESTO JUNTO: TREINO, CARONA E GRITO NA CHEGADA.</p>
             </div>
           </div>
           <div className="grid border-l border-t border-zinc-700 md:grid-cols-2">
@@ -148,11 +148,11 @@ export default function App() {
                     <p className="font-mono text-xs font-bold text-accent">{race.date}</p>
                     <p className="mt-1 font-display text-6xl">{race.distance}</p>
                   </div>
-                  {race.partner && <span className="rotate-3 rounded-full border border-accent px-3 py-2 text-[9px] font-black tracking-wider text-accent">PARCEIRA RTM ✦</span>}
+                  {race.partner && <span className="rotate-3 rounded-full border border-accent px-3 py-2 text-[9px] font-bold tracking-wider text-accent">PARCEIRA RTM ✦</span>}
                 </div>
                 <div className="absolute inset-x-7 bottom-7 flex items-end justify-between md:inset-x-9">
                   <div>
-                    <h3 className="text-xl font-black">{race.name}</h3>
+                    <h3 className="text-xl font-bold">{race.name}</h3>
                     <p className="mt-2 text-[10px] font-bold tracking-[.15em] text-zinc-500">{race.city}</p>
                   </div>
                   <span className="grid h-11 w-11 place-items-center rounded-full border border-zinc-600 transition group-hover:border-accent group-hover:bg-accent group-hover:text-black"><Arrow diagonal /></span>
@@ -167,8 +167,8 @@ export default function App() {
         <div className="mx-auto max-w-[1500px]">
           <SectionLabel number="03">UNIFORME NÃO. IDENTIDADE.</SectionLabel>
           <div className="mb-10 flex flex-wrap items-end justify-between gap-5">
-            <h2 className="text-[clamp(4rem,9vw,8.5rem)] leading-[.78]">RUN GEAR</h2>
-            <a href="#join" className="flex items-center gap-3 border-b border-black pb-2 text-[11px] font-black tracking-widest">VER A COLEÇÃO <Arrow diagonal /></a>
+            <h2 className="text-[clamp(4rem,9vw,8.5rem)] leading-[.88]">RUN GEAR</h2>
+            <a href="#join" className="flex items-center gap-3 border-b border-black pb-2 text-[11px] font-bold tracking-widest">VER A COLEÇÃO <Arrow diagonal /></a>
           </div>
           <div className="grid gap-5 md:grid-cols-2">
             <article className="product-card group relative aspect-[8/9] overflow-hidden bg-[#ececec]">
@@ -177,8 +177,8 @@ export default function App() {
                 alt="Camiseta oficial RTM Run Club vista de frente"
                 className="h-full w-full object-cover transition duration-500 group-hover:scale-[1.025]"
               />
-              <span className="absolute left-5 top-5 rounded-full bg-accent px-3 py-2 text-[9px] font-black">NOVO DROP</span>
-              <div className="absolute inset-x-0 bottom-0 flex items-center justify-between bg-black px-6 py-5 text-xs font-black text-white">
+              <span className="absolute left-5 top-5 rounded-full bg-accent px-3 py-2 text-[9px] font-bold">NOVO DROP</span>
+              <div className="absolute inset-x-0 bottom-0 flex items-center justify-between bg-black px-6 py-5 text-xs font-bold text-white">
                 <span>RACE TEE 001 / FRENTE</span><span>R$ 149</span>
               </div>
             </article>
@@ -188,8 +188,8 @@ export default function App() {
                 alt="Camiseta oficial RTM Run Club vista de costas"
                 className="h-full w-full object-cover transition duration-500 group-hover:scale-[1.025]"
               />
-              <span className="absolute right-5 top-5 rotate-2 border border-black bg-white px-3 py-2 text-[9px] font-black tracking-wider">FIND YOUR MATCH</span>
-              <div className="absolute inset-x-0 bottom-0 flex items-center justify-between bg-black px-6 py-5 text-xs font-black text-white">
+              <span className="absolute right-5 top-5 rotate-2 border border-black bg-white px-3 py-2 text-[9px] font-bold tracking-wider">FIND YOUR MATCH</span>
+              <div className="absolute inset-x-0 bottom-0 flex items-center justify-between bg-black px-6 py-5 text-xs font-bold text-white">
                 <span>RACE TEE 001 / COSTAS</span><span>EDIÇÃO 01</span>
               </div>
             </article>
@@ -202,14 +202,14 @@ export default function App() {
           <div className="relative min-h-[520px] overflow-hidden bg-black">
             <img src={`${base}assets/rpm-run-hero.jpg`} alt="" className="h-full w-full object-cover object-[72%_center] grayscale" />
             <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
-            <span className="absolute bottom-6 left-6 rotate-[-3deg] bg-accent px-4 py-2 text-xs font-black tracking-widest">MATCH. RUN. REPEAT.</span>
+            <span className="absolute bottom-6 left-6 rotate-[-3deg] bg-accent px-4 py-2 text-xs font-bold tracking-widest">MATCH. RUN. REPEAT.</span>
           </div>
           <div className="flex flex-col justify-center">
             <SectionLabel number="04">SOBRE NÓS</SectionLabel>
-            <h2 className="text-[clamp(4rem,7vw,7rem)] leading-[.78]">COMEÇOU<br />COM UM<br /><span className="text-outline-dark">MATCH.</span></h2>
+            <h2 className="text-[clamp(4rem,7vw,7rem)] leading-[.88]">COMEÇOU<br />COM UM<br /><span className="text-outline-dark">MATCH.</span></h2>
             <div className="mt-10 max-w-xl space-y-5 text-base leading-relaxed text-zinc-700">
               <p className="text-xl font-bold leading-snug text-black">O RTM nasceu de um app de encontros para pessoas que se movimentam. A química saiu da tela e foi para a rua.</p>
-              <p>Hoje somos um clube feito para criar conexões reais — sem pressão, sem pose e sem precisar fingir que você ama acordar às 5 da manhã.</p>
+              <p>Hoje somos um clube feito para criar conexões reais, sem pressão, sem pose e sem precisar fingir que você ama acordar às 5 da manhã.</p>
               <p>Performance importa. Mas o que faz a gente voltar é quem corre do lado.</p>
             </div>
             <div className="mt-10 flex gap-10 border-t border-zinc-400 pt-6">
@@ -224,12 +224,12 @@ export default function App() {
       <section id="join" className="relative overflow-hidden bg-accent px-5 py-24 text-center md:px-10 md:py-32">
         <div className="absolute -left-16 top-10 rotate-[-12deg] font-display text-[9rem] text-black/5 md:text-[16rem]">RTM</div>
         <div className="relative mx-auto max-w-5xl">
-          <p className="mb-5 text-[11px] font-black tracking-[.2em]">NÃO PRECISA DE CONVITE · SÓ VONTADE</p>
-          <h2 className="text-[clamp(5rem,13vw,12rem)] leading-[.72]">VEM<br />CORRER.</h2>
+          <p className="mb-5 text-[11px] font-bold tracking-[.2em]">NÃO PRECISA DE CONVITE · SÓ VONTADE</p>
+          <h2 className="text-[clamp(5rem,13vw,12rem)] leading-[.86]">VEM<br />CORRER.</h2>
           <p className="mx-auto mt-8 max-w-xl text-base font-semibold">Entre no grupo, escolha o próximo treino e apareça. Seu pace, sua história e sua vida amorosa são problema seu. Por enquanto.</p>
           <button
             onClick={() => setJoined(true)}
-            className="mt-10 inline-flex min-w-64 items-center justify-center gap-4 bg-black px-8 py-5 text-xs font-black tracking-[.16em] text-white transition hover:-translate-y-1 hover:shadow-[8px_8px_0_#fff]"
+            className="mt-10 inline-flex min-w-64 items-center justify-center gap-4 bg-black px-8 py-5 text-xs font-bold tracking-[.16em] text-white transition hover:-translate-y-1 hover:shadow-[8px_8px_0_#fff]"
           >
             {joined ? "TAMO JUNTO. ATÉ TERÇA!" : "QUERO ENTRAR NO CLUBE"} {!joined && <Arrow />}
           </button>

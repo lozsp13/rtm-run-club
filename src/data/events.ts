@@ -5,7 +5,7 @@ export type Race = { date: string; distance: string; name: string; city: string;
 
 export const trainings: Training[] = [
   { day: "06", week: "TER", title: "EASY RUN", detail: "5 KM · PACE LIVRE", place: "PRAÇA DO PÔR DO SOL", time: "19:30" },
-  { day: "13", week: "TER", title: "SPEED NIGHT", detail: "TIROS · 8 × 400 M", place: "IBIRAPUERA — PORTÃO 7", time: "19:30" },
+  { day: "13", week: "TER", title: "SPEED NIGHT", detail: "TIROS · 8 × 400 M", place: "IBIRAPUERA, PORTÃO 7", time: "19:30" },
   { day: "20", week: "TER", title: "SOCIAL RUN", detail: "6 KM · TODOS OS NÍVEIS", place: "LARGO DA BATATA", time: "19:30" },
   { day: "27", week: "TER", title: "LONG & LOUD", detail: "10 KM · PACE 5:30–6:30", place: "PACAEMBU", time: "07:00" },
 ]
