@@ -1,0 +1,157 @@
+@import url("https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Space+Grotesk:wght@400;500;600;700&display=swap");
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Space Grotesk", sans-serif;
+  --font-display: "Bebas Neue", Impact, sans-serif;
+  --font-mono: "Space Grotesk", monospace;
+  --color-accent: #b89cff;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background: #0a0a0a;
+    font-family: "Space Grotesk", sans-serif;
+  }
+
+  h1,
+  h2 {
+    font-family: "Bebas Neue", Impact, sans-serif;
+    font-weight: 400;
+  }
+
+  button,
+  a {
+    cursor: pointer;
+  }
+
+  :where(a, button, input, select, textarea, summary, [role="button"], [role="tab"]):focus-visible {
+    outline: 2px solid #b89cff;
+    outline-offset: 3px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      scroll-behavior: auto !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+.logo-mark {
+  font-family: "Bebas Neue", Impact, sans-serif;
+  font-size: 1.75rem;
+  letter-spacing: 0.02em;
+}
+
+.nav-link {
+  position: relative;
+  padding-block: 0.5rem;
+}
+
+.nav-link::after {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 2px;
+  content: "";
+  background: #b89cff;
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 200ms ease;
+}
+
+.nav-link:hover::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+.text-outline {
+  color: transparent;
+  -webkit-text-stroke: 2px #b89cff;
+}
+
+.text-outline-white {
+  color: transparent;
+  -webkit-text-stroke: 1.5px rgba(255, 255, 255, 0.8);
+}
+
+.text-outline-dark {
+  color: transparent;
+  -webkit-text-stroke: 1.5px #0a0a0a;
+}
+
+.grain {
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.28'/%3E%3C/svg%3E");
+  mix-blend-mode: soft-light;
+}
+
+.ticker-content {
+  animation: ticker 22s linear infinite;
+}
+
+.training-row {
+  transition: padding 180ms ease, background-color 180ms ease;
+}
+
+.training-row:hover {
+  padding-inline: 1rem;
+  background: #b89cff;
+}
+
+.race-card::before {
+  position: absolute;
+  inset: 0;
+  content: "";
+  background: #b89cff;
+  transform: scaleY(0);
+  transform-origin: bottom;
+  transition: transform 280ms ease;
+}
+
+.race-card:hover {
+  color: #0a0a0a;
+}
+
+.race-card:hover::before {
+  transform: scaleY(1);
+}
+
+.race-card > * {
+  position: relative;
+  z-index: 1;
+}
+
+.race-card:hover p,
+.race-card:hover span {
+  color: #0a0a0a;
+  border-color: #0a0a0a;
+}
+
+.product-card {
+  border: 1px solid #0a0a0a;
+}
+
+@keyframes ticker {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (max-width: 640px) {
+  .text-outline {
+    -webkit-text-stroke-width: 1.2px;
+  }
+}
