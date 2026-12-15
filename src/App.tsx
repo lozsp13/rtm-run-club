@@ -24,7 +24,6 @@ const base = import.meta.env.BASE_URL;
 
 export default function App() {
   const [menuOpen, setMenuOpen] = useState(false);
-  const [joined, setJoined] = useState(false);
 
   const scrollToJoin = () => document.getElementById("join")?.scrollIntoView({ behavior: "smooth" });
 
@@ -207,8 +206,8 @@ export default function App() {
               <p>Performance importa. Mas o que faz a gente voltar é quem corre do lado.</p>
             </div>
             <div className="mt-10 flex gap-10 border-t border-zinc-400 pt-6">
-              <div><b className="font-display text-5xl">480+</b><p className="text-[9px] font-bold tracking-widest text-zinc-500">MEMBROS</p></div>
-              <div><b className="font-display text-5xl">42</b><p className="text-[9px] font-bold tracking-widest text-zinc-500">TREINOS</p></div>
+              <div><b className="font-display text-5xl">47</b><p className="text-[9px] font-bold tracking-widest text-zinc-500">MEMBROS</p></div>
+              <div><b className="font-display text-5xl">1</b><p className="text-[9px] font-bold tracking-widest text-zinc-500">TREINO</p></div>
               <div><b className="font-display text-5xl">?</b><p className="text-[9px] font-bold tracking-widest text-zinc-500">MATCHES</p></div>
             </div>
           </div>
@@ -221,12 +220,14 @@ export default function App() {
           <p className="mb-5 text-[11px] font-bold tracking-[.2em]">NÃO PRECISA DE CONVITE · SÓ VONTADE</p>
           <h2 className="text-[clamp(5rem,13vw,12rem)] leading-[.86]">VEM<br />CORRER.</h2>
           <p className="mx-auto mt-8 max-w-xl text-base font-semibold">Entre no grupo, escolha o próximo treino e apareça. Seu pace, sua história e sua vida amorosa são problema seu. Por enquanto.</p>
-          <button
-            onClick={() => setJoined(true)}
+          <a
+            href="https://chat.whatsapp.com/HBxFuYMHT5Q6We7sylOhgF"
+            target="_blank"
+            rel="noopener noreferrer"
             className="mt-10 inline-flex min-w-64 items-center justify-center gap-4 bg-black px-8 py-5 text-xs font-bold tracking-[.16em] text-white transition hover:-translate-y-1 hover:shadow-[8px_8px_0_#fff]"
           >
-            {joined ? "TAMO JUNTO. ATÉ TERÇA!" : "QUERO ENTRAR NO CLUBE"} {!joined && <Arrow />}
-          </button>
+            QUERO ENTRAR NO CLUBE <Arrow />
+          </a>
         </div>
       </section>
 
