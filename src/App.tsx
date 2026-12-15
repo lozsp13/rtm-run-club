@@ -76,7 +76,7 @@ export default function App() {
         <div className="relative mx-auto flex min-h-[748px] max-w-[1500px] flex-col justify-center px-5 py-20 md:px-10">
           <div className="mb-6 flex items-center gap-3 text-[10px] font-bold tracking-[.22em] text-accent">
             <span className="h-2 w-2 animate-pulse rounded-full bg-accent" />
-            SÃO PAULO · DESDE 2026
+            SÃO PAULO
           </div>
           <h1 className="max-w-[900px] text-[clamp(5.3rem,14vw,13.5rem)] leading-[.86] tracking-[-.035em]">
             Your<br />Pace<br /><span className="text-outline">No matter.</span>
@@ -248,7 +248,7 @@ export default function App() {
             </div>
           </div>
           <div className="flex flex-wrap justify-between gap-3 pt-6 text-[9px] font-bold tracking-widest text-zinc-600">
-            <span>© 2025 RTM RUN CLUB</span><span>PRIVACIDADE · TERMOS</span><span>FEITO EM MOVIMENTO</span>
+            <span>© 2026 RTM RUN CLUB</span><span>PRIVACIDADE · TERMOS</span><span>FEITO EM MOVIMENTO</span>
           </div>
         </div>
       </footer>
