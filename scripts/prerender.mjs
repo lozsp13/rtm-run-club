@@ -6,7 +6,7 @@ import { join } from "node:path";
 import { marked } from "marked";
 import { parsePost, formatDate } from "../src/blog/frontmatter.js";
 
-const SITE = "https://rtm-run-club.vercel.app";
+const SITE = "https://www.rtmrunclub.com.br";
 const DIST = "dist";
 const POSTS_DIR = "src/content/posts";
 
