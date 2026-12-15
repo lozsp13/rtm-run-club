@@ -202,7 +202,7 @@ export default function App() {
             <span className="absolute bottom-6 left-6 rotate-[-3deg] bg-accent px-4 py-2 text-xs font-bold tracking-widest">MATCH. RUN. REPEAT.</span>
           </div>
           <div className="flex flex-col justify-center">
-            <SectionLabel number="04">SOBRE NÓS</SectionLabel>
+            <SectionLabel number={SHOW_PRODUCTS ? "04" : "03"}>SOBRE NÓS</SectionLabel>
             <h2 className="text-[clamp(4rem,7vw,7rem)] leading-[.88]">COMEÇOU<br />COM UM<br /><span className="text-outline-dark">MATCH.</span></h2>
             <div className="mt-10 max-w-xl space-y-5 text-base leading-relaxed text-zinc-700">
               <p className="text-xl font-bold leading-snug text-black">O RTM nasceu do jeito mais simples: gente que corre encontrando gente que corre. O resto foi match e muita química.</p>
