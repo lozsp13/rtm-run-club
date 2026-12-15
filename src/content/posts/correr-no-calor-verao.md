@@ -3,7 +3,7 @@ title: Correr no verão sem passar mal: o que a ciência diz sobre treinar no ca
 description: Aclimatação, hidratação na medida certa, horário, ritmo, resfriamento e os sinais de alerta. Um guia baseado em consensos científicos para correr bem no calor de São Paulo.
 date: 2026-12-15
 author: RTM Run Club
-cover: /assets/rpm-run-hero.jpg
+cover: /assets/blog-calor-verao.jpg
 ---
 
 Verão em São Paulo é sinônimo de sol forte, abafamento e aquela sensação de que o treino ficou o dobro mais difícil. Não é impressão: correr no calor exige mais do corpo. A boa notícia é que a ciência do esporte já estudou muito esse assunto, e dá para correr bem e com segurança seguindo alguns cuidados simples.

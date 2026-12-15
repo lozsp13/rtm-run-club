@@ -45,7 +45,7 @@ export default function BlogPost({ slug }: { slug: string }) {
       <SiteHeader />
 
       <header className="relative bg-black pt-[72px] text-white">
-        <img src={post.cover} alt="" className="absolute inset-0 h-full w-full object-cover opacity-45 grayscale" />
+        <img src={post.cover} alt="" className="absolute inset-0 h-full w-full object-cover opacity-50" />
         <div className="absolute inset-0 bg-gradient-to-t from-black via-black/60 to-black/20" />
         <div className="relative mx-auto max-w-4xl px-5 pb-16 pt-24 md:px-10 md:pb-20 md:pt-32">
           <a href="/blog" className="text-[11px] font-bold tracking-[.18em] text-accent hover:text-white">← BLOG RTM</a>

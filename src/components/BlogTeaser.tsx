@@ -5,7 +5,7 @@ export function PostCard({ post, featured = false }: { post: Post; featured?: bo
   return (
     <a href={`/blog/${post.slug}`} className="group flex flex-col border border-zinc-300 bg-white transition hover:-translate-y-1 hover:shadow-[8px_8px_0_#0a0a0a]">
       <div className={`overflow-hidden bg-black ${featured ? "aspect-[16/9]" : "aspect-[16/10]"}`}>
-        <img src={post.cover} alt="" loading="lazy" className="h-full w-full object-cover grayscale transition duration-500 group-hover:scale-[1.03] group-hover:grayscale-0" />
+        <img src={post.cover} alt="" loading="lazy" className="h-full w-full object-cover transition duration-500 group-hover:scale-[1.03]" />
       </div>
       <div className="flex flex-1 flex-col p-6 md:p-7">
         <p className="text-[10px] font-bold tracking-[.16em] text-zinc-500">
