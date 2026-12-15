@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { races, racesUpdatedAt, type Race, type RaceStatus } from "../data/events";
 
 const MONTHS = ["JAN", "FEV", "MAR", "ABR", "MAI", "JUN", "JUL", "AGO", "SET", "OUT", "NOV", "DEZ"];
@@ -163,6 +163,21 @@ export default function RaceCalendar() {
 
   const hasFilter = month !== "all" || km !== "all" || price !== "all";
 
+  const PER_PAGE = 9;
+  const [page, setPage] = useState(0);
+  const gridRef = useRef<HTMLDivElement>(null);
+  const pages = Math.max(1, Math.ceil(filtered.length / PER_PAGE));
+  const current = Math.min(page, pages - 1);
+  const visible = filtered.slice(current * PER_PAGE, current * PER_PAGE + PER_PAGE);
+
+  useEffect(() => setPage(0), [month, km, price]);
+
+  const go = (next: number) => {
+    setPage(next);
+    const top = gridRef.current?.getBoundingClientRect().top ?? 0;
+    if (top < 80) window.scrollBy({ top: top - 120, behavior: "smooth" });
+  };
+
   return (
     <>
       <div className="mb-10 space-y-4 border-y border-zinc-800 py-6">
@@ -195,11 +210,47 @@ export default function RaceCalendar() {
       </div>
 
       {filtered.length ? (
-        <div className="grid border-l border-t border-zinc-700 md:grid-cols-2 xl:grid-cols-3">
-          {filtered.map((r) => (
-            <RaceCard key={r.date + r.name} race={r} />
-          ))}
-        </div>
+        <>
+          <div ref={gridRef} className="grid scroll-mt-28 border-l border-t border-zinc-700 md:grid-cols-2 xl:grid-cols-3">
+            {visible.map((r) => (
+              <RaceCard key={r.date + r.name} race={r} />
+            ))}
+          </div>
+          {pages > 1 && (
+            <div className="mt-8 flex items-center justify-between gap-4">
+              <button
+                onClick={() => go(current - 1)}
+                disabled={current === 0}
+                aria-label="Provas anteriores"
+                className="grid h-14 w-14 place-items-center rounded-full border border-zinc-600 text-xl transition hover:border-accent hover:bg-accent hover:text-black disabled:pointer-events-none disabled:opacity-25"
+              >
+                ←
+              </button>
+              <div className="flex items-center gap-3">
+                {Array.from({ length: pages }).map((_, i) => (
+                  <button
+                    key={i}
+                    onClick={() => go(i)}
+                    aria-label={`Página ${i + 1}`}
+                    aria-current={i === current}
+                    className={`h-2 rounded-full transition-all ${i === current ? "w-8 bg-accent" : "w-2 bg-zinc-600 hover:bg-zinc-400"}`}
+                  />
+                ))}
+                <span className="ml-2 font-mono text-[11px] font-bold tracking-widest text-zinc-400">
+                  {current * PER_PAGE + 1} A {Math.min(filtered.length, (current + 1) * PER_PAGE)} DE {filtered.length}
+                </span>
+              </div>
+              <button
+                onClick={() => go(current + 1)}
+                disabled={current === pages - 1}
+                aria-label="Próximas provas"
+                className="grid h-14 w-14 place-items-center rounded-full border border-zinc-600 text-xl transition hover:border-accent hover:bg-accent hover:text-black disabled:pointer-events-none disabled:opacity-25"
+              >
+                →
+              </button>
+            </div>
+          )}
+        </>
       ) : (
         <div className="border border-zinc-700 px-6 py-16 text-center">
           <p className="font-display text-4xl">NENHUMA PROVA AQUI.</p>
