@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { SHOW_PRODUCTS } from "./ui";
+import { SHOW_PRODUCTS, WHATSAPP_URL } from "./ui";
 
 const LINKS = [
   { label: "TREINOS", href: "/#treinos" },
@@ -24,7 +24,7 @@ export default function SiteHeader() {
           ))}
         </nav>
         <div className="flex items-center gap-5">
-          <a href="/#join" className="hidden bg-accent px-5 py-3 text-[11px] font-bold tracking-[.14em] text-black transition hover:bg-white sm:block">
+          <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className="hidden bg-accent px-5 py-3 text-[11px] font-bold tracking-[.14em] text-black transition hover:bg-white sm:block">
             CORRA COM A GENTE
           </a>
           <button

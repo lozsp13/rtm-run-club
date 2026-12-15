@@ -9,7 +9,6 @@ import { Arrow, SectionLabel, SHOW_PRODUCTS, WHATSAPP_URL } from "./components/u
 const base = "/";
 
 export default function App() {
-  const scrollToJoin = () => document.getElementById("join")?.scrollIntoView({ behavior: "smooth" });
 
   // Ao chegar de outra página com /#secao, rola até a seção depois de montar.
   useEffect(() => {
@@ -39,9 +38,9 @@ export default function App() {
             <p className="max-w-xl text-base font-medium leading-relaxed text-zinc-200 md:text-lg">
               Não é sobre correr mais rápido. É sobre não correr sozinho. Um clube para suar, criar histórias e encontrar sua próxima pessoa favorita.
             </p>
-            <button onClick={scrollToJoin} className="group flex items-center gap-5 text-left text-xs font-bold tracking-[.15em] text-accent">
+            <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className="group flex items-center gap-5 text-left text-xs font-bold tracking-[.15em] text-accent">
               ENTRAR NO CLUBE <span className="grid h-11 w-11 place-items-center rounded-full border border-accent transition group-hover:bg-accent group-hover:text-black"><Arrow /></span>
-            </button>
+            </a>
           </div>
         </div>
         <div className="ticker absolute bottom-0 flex w-full overflow-hidden border-y border-white/20 bg-accent py-3 text-black">
