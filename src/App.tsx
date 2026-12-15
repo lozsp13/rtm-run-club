@@ -1,73 +1,27 @@
-import { useState } from "react";
+import { useEffect } from "react";
 import { trainings, trainingMonth } from "./data/events";
 import RaceCalendar from "./components/RaceCalendar";
+import SiteHeader from "./components/SiteHeader";
+import SiteFooter from "./components/SiteFooter";
+import BlogTeaser from "./components/BlogTeaser";
+import { Arrow, SectionLabel, SHOW_PRODUCTS, WHATSAPP_URL } from "./components/ui";
 
-function Arrow({ diagonal = false }: { diagonal?: boolean }) {
-  return (
-    <svg aria-hidden="true" viewBox="0 0 24 24" className="h-5 w-5 fill-none stroke-current stroke-2">
-      {diagonal ? <path d="M5 19 19 5M8 5h11v11" /> : <path d="M4 12h16m-6-6 6 6-6 6" />}
-    </svg>
-  );
-}
-
-function SectionLabel({ number, children, dark = false }: { number: string; children: React.ReactNode; dark?: boolean }) {
-  return (
-    <div className={`mb-8 flex items-center gap-3 font-mono text-[11px] font-bold tracking-[.18em] ${dark ? "text-zinc-400" : "text-zinc-600"}`}>
-      <span className={dark ? "text-accent" : "text-black"}>{number}</span>
-      <span className={`h-px w-8 ${dark ? "bg-zinc-700" : "bg-zinc-300"}`} />
-      {children}
-    </div>
-  );
-}
-
-const base = import.meta.env.BASE_URL;
-// Mude para true para voltar a mostrar a seção de produtos (Run Gear).
-const SHOW_PRODUCTS = false;
+const base = "/";
 
 export default function App() {
-  const [menuOpen, setMenuOpen] = useState(false);
-
   const scrollToJoin = () => document.getElementById("join")?.scrollIntoView({ behavior: "smooth" });
+
+  // Ao chegar de outra página com /#secao, rola até a seção depois de montar.
+  useEffect(() => {
+    if (location.hash) {
+      const el = document.getElementById(location.hash.slice(1));
+      if (el) setTimeout(() => el.scrollIntoView(), 50);
+    }
+  }, []);
 
   return (
     <main className="overflow-hidden bg-[#f3f2ed] text-[#0a0a0a]">
-      <header className="fixed inset-x-0 top-0 z-50 border-b border-white/20 bg-black/90 text-white backdrop-blur-md">
-        <div className="mx-auto flex h-[72px] max-w-[1500px] items-center justify-between px-5 md:px-10">
-          <a href="#top" className="flex h-[62px] items-center" aria-label="RTM Run Club, início">
-            <img src={`${base}assets/rtm-logo-light.png`} alt="RTM Run Club" className="w-[98px]" />
-          </a>
-          <nav className="hidden items-center gap-8 text-[11px] font-bold tracking-[.18em] lg:flex">
-            <a className="nav-link" href="#treinos">TREINOS</a>
-            <a className="nav-link" href="#provas">PROVAS</a>
-            {SHOW_PRODUCTS && <a className="nav-link" href="#produtos">PRODUTOS</a>}
-            <a className="nav-link" href="#sobre">SOBRE NÓS</a>
-          </nav>
-          <div className="flex items-center gap-5">
-            <button onClick={scrollToJoin} className="hidden bg-accent px-5 py-3 text-[11px] font-bold tracking-[.14em] text-black transition hover:bg-white sm:block">
-              CORRA COM A GENTE
-            </button>
-            <button
-              className="relative z-20 flex h-10 w-10 flex-col items-center justify-center gap-1.5 lg:hidden"
-              aria-label="Abrir menu"
-              aria-expanded={menuOpen}
-              onClick={() => setMenuOpen(!menuOpen)}
-            >
-              <span className={`h-0.5 w-6 bg-white transition ${menuOpen ? "translate-y-2 rotate-45" : ""}`} />
-              <span className={`h-0.5 w-6 bg-white transition ${menuOpen ? "opacity-0" : ""}`} />
-              <span className={`h-0.5 w-6 bg-white transition ${menuOpen ? "-translate-y-2 -rotate-45" : ""}`} />
-            </button>
-          </div>
-        </div>
-        {menuOpen && (
-          <nav className="border-t border-white/20 bg-black px-5 py-8 text-4xl font-display lg:hidden">
-            {["TREINOS", "PROVAS", ...(SHOW_PRODUCTS ? ["PRODUTOS"] : []), "SOBRE"].map((item) => (
-              <a key={item} className="block border-b border-white/20 py-4" href={`#${item === "SOBRE" ? "sobre" : item.toLowerCase()}`} onClick={() => setMenuOpen(false)}>
-                {item}
-              </a>
-            ))}
-          </nav>
-        )}
-      </header>
+      <SiteHeader />
 
       <section id="top" className="relative min-h-[820px] bg-black pt-[72px] text-white">
         <img src={`${base}assets/rpm-run-hero.jpg`} alt="Grupo do RTM Run Club correndo junto pelas ruas de São Paulo" className="absolute inset-0 h-full w-full object-cover object-[60%_center] opacity-80" />
@@ -158,10 +112,12 @@ export default function App() {
         </div>
       </section>
 
+      <BlogTeaser />
+
       {SHOW_PRODUCTS && (
       <section id="produtos" className="px-5 py-24 md:px-10 md:py-32">
         <div className="mx-auto max-w-[1500px]">
-          <SectionLabel number="03">UNIFORME NÃO. IDENTIDADE.</SectionLabel>
+          <SectionLabel number="04">UNIFORME NÃO. IDENTIDADE.</SectionLabel>
           <div className="mb-10 flex flex-wrap items-end justify-between gap-5">
             <h2 className="text-[clamp(4rem,9vw,8.5rem)] leading-[.88]">RUN GEAR</h2>
             <a href="#join" className="flex items-center gap-3 border-b border-black pb-2 text-[11px] font-bold tracking-widest">VER A COLEÇÃO <Arrow diagonal /></a>
@@ -202,7 +158,7 @@ export default function App() {
             <span className="absolute bottom-6 left-6 rotate-[-3deg] bg-accent px-4 py-2 text-xs font-bold tracking-widest">MATCH. RUN. REPEAT.</span>
           </div>
           <div className="flex flex-col justify-center">
-            <SectionLabel number={SHOW_PRODUCTS ? "04" : "03"}>SOBRE NÓS</SectionLabel>
+            <SectionLabel number={SHOW_PRODUCTS ? "05" : "04"}>SOBRE NÓS</SectionLabel>
             <h2 className="text-[clamp(4rem,7vw,7rem)] leading-[.88]">COMEÇOU<br />COM UM<br /><span className="text-outline-dark">MATCH.</span></h2>
             <div className="mt-10 max-w-xl space-y-5 text-base leading-relaxed text-zinc-700">
               <p className="text-xl font-bold leading-snug text-black">O RTM nasceu do jeito mais simples: gente que corre encontrando gente que corre. O resto foi match e muita química.</p>
@@ -225,7 +181,7 @@ export default function App() {
           <h2 className="text-[clamp(5rem,13vw,12rem)] leading-[.86]">VEM<br />CORRER.</h2>
           <p className="mx-auto mt-8 max-w-xl text-base font-semibold">Entre no grupo, escolha o próximo treino e apareça. Seu pace, sua história e sua vida amorosa são problema seu. Por enquanto.</p>
           <a
-            href="https://chat.whatsapp.com/HBxFuYMHT5Q6We7sylOhgF"
+            href={WHATSAPP_URL}
             target="_blank"
             rel="noopener noreferrer"
             className="mt-10 inline-flex min-w-64 items-center justify-center gap-4 bg-black px-8 py-5 text-xs font-bold tracking-[.16em] text-white transition hover:-translate-y-1 hover:shadow-[8px_8px_0_#fff]"
@@ -235,23 +191,7 @@ export default function App() {
         </div>
       </section>
 
-      <footer className="bg-black px-5 pb-8 pt-16 text-white md:px-10">
-        <div className="mx-auto max-w-[1500px]">
-          <div className="grid gap-10 border-b border-zinc-800 pb-14 md:grid-cols-[1.5fr_1fr]">
-            <div>
-              <img src={`${base}assets/rtm-logo-light.png`} alt="RTM Run Club" className="w-40" />
-              <p className="mt-4 max-w-xs text-xs leading-relaxed text-zinc-500">RUNNING PEOPLE MATCH.<br />SÃO PAULO, BRASIL.</p>
-            </div>
-            <div className="grid grid-cols-2 gap-6 text-xs font-bold tracking-wider">
-              <div className="space-y-3"><a className="block hover:text-accent" href="#treinos">TREINOS</a><a className="block hover:text-accent" href="#provas">PROVAS</a>{SHOW_PRODUCTS && <a className="block hover:text-accent" href="#produtos">LOJA</a>}</div>
-              <div className="space-y-3"><a className="block hover:text-accent" href="#sobre">SOBRE</a><a className="block hover:text-accent" href="#join">INSTAGRAM</a><a className="block hover:text-accent" href="#join">STRAVA</a></div>
-            </div>
-          </div>
-          <div className="flex flex-wrap justify-between gap-3 pt-6 text-[9px] font-bold tracking-widest text-zinc-600">
-            <span>© 2026 RTM RUN CLUB</span><span>PRIVACIDADE · TERMOS</span><span>FEITO EM MOVIMENTO</span>
-          </div>
-        </div>
-      </footer>
+      <SiteFooter />
     </main>
   );
 }

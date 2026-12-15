@@ -159,3 +159,79 @@
     -webkit-text-stroke-width: 1.2px;
   }
 }
+
+/* Texto dos posts do blog */
+.post-body {
+  font-size: 1.075rem;
+  line-height: 1.8;
+  color: #27272a;
+}
+.post-body > * + * {
+  margin-top: 1.25em;
+}
+.post-body h2 {
+  margin-top: 2.2em;
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 1.6rem;
+  font-weight: 700;
+  line-height: 1.25;
+  color: #0a0a0a;
+}
+.post-body h3 {
+  margin-top: 1.8em;
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #0a0a0a;
+}
+.post-body p:first-child {
+  font-size: 1.25rem;
+  line-height: 1.6;
+  font-weight: 500;
+  color: #0a0a0a;
+}
+.post-body strong {
+  color: #0a0a0a;
+}
+.post-body a {
+  text-decoration: underline;
+  text-decoration-color: #b89cff;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+}
+.post-body ul,
+.post-body ol {
+  padding-left: 1.25em;
+}
+.post-body ul {
+  list-style: none;
+}
+.post-body ul li {
+  position: relative;
+}
+.post-body ul li::before {
+  position: absolute;
+  left: -1.1em;
+  content: "✦";
+  font-size: 0.7em;
+  top: 0.35em;
+  color: #b89cff;
+}
+.post-body ol {
+  list-style: decimal;
+}
+.post-body li + li {
+  margin-top: 0.6em;
+}
+.post-body blockquote {
+  border-left: 3px solid #b89cff;
+  padding-left: 1.2em;
+  font-style: italic;
+}
+.post-body img {
+  width: 100%;
+  margin-block: 2em;
+}
+
+section[id] {
+  scroll-margin-top: 72px;
+}
