@@ -161,6 +161,9 @@ export default function App() {
             <h2 className="text-[clamp(4rem,7vw,7rem)] leading-[.88]">COMEÇOU<br />COM UM<br /><span className="text-outline-dark">MATCH.</span></h2>
             <div className="mt-10 max-w-xl space-y-5 text-base leading-relaxed text-zinc-700">
               <p className="text-xl font-bold leading-snug text-black">O RTM nasceu do jeito mais simples: gente que corre encontrando gente que corre. O resto foi match e muita química.</p>
+              <p>
+                E o nome? RTM vem de <strong className="text-black">Run That Matter</strong>. Sim, a gente sabe que o certo seria "matters", mas a brincadeira é justamente essa: no nosso inglês do coração, quer dizer "correr é o que importa". E é isso. Não é sobre pace, é sobre estar junto.
+              </p>
               <p>Hoje somos um clube feito para criar conexões reais, sem pressão, sem pose e sem precisar fingir que você ama acordar às 5 da manhã.</p>
               <p>Performance importa. Mas o que faz a gente voltar é quem corre do lado.</p>
             </div>
