@@ -1,5 +1,6 @@
 import { useState } from "react";
-import { trainings, races } from "./data/events";
+import { trainings } from "./data/events";
+import RaceCalendar from "./components/RaceCalendar";
 
 function Arrow({ diagonal = false }: { diagonal?: boolean }) {
   return (
@@ -133,33 +134,14 @@ export default function App() {
 
       <section id="provas" className="bg-black px-5 py-24 text-white md:px-10 md:py-32">
         <div className="mx-auto max-w-[1500px]">
-          <SectionLabel number="02" dark>RACE CALENDAR / 2025</SectionLabel>
-          <div className="mb-14 flex flex-col justify-between gap-7 md:flex-row md:items-end">
+          <SectionLabel number="02" dark>RACE CALENDAR / DEZ 26 A MAR 27</SectionLabel>
+          <div className="mb-12 flex flex-col justify-between gap-7 md:flex-row md:items-end">
             <h2 className="text-[clamp(4rem,9vw,8.5rem)] leading-[.88]">PRÓXIMAS<br /><span className="text-outline-white">PROVAS</span></h2>
             <div className="max-w-xs border-l border-accent pl-5">
               <p className="text-xs font-bold leading-relaxed text-zinc-300">ESCOLHA O DESAFIO. A GENTE FAZ O RESTO JUNTO: TREINO, CARONA E GRITO NA CHEGADA.</p>
             </div>
           </div>
-          <div className="grid border-l border-t border-zinc-700 md:grid-cols-2">
-            {races.map((race) => (
-              <article key={race.name} className="race-card group relative min-h-[270px] border-b border-r border-zinc-700 p-7 md:p-9">
-                <div className="flex items-start justify-between">
-                  <div>
-                    <p className="font-mono text-xs font-bold text-accent">{race.date}</p>
-                    <p className="mt-1 font-display text-6xl">{race.distance}</p>
-                  </div>
-                  {race.partner && <span className="rotate-3 rounded-full border border-accent px-3 py-2 text-[9px] font-bold tracking-wider text-accent">PARCEIRA RTM ✦</span>}
-                </div>
-                <div className="absolute inset-x-7 bottom-7 flex items-end justify-between md:inset-x-9">
-                  <div>
-                    <h3 className="text-xl font-bold">{race.name}</h3>
-                    <p className="mt-2 text-[10px] font-bold tracking-[.15em] text-zinc-500">{race.city}</p>
-                  </div>
-                  <span className="grid h-11 w-11 place-items-center rounded-full border border-zinc-600 transition group-hover:border-accent group-hover:bg-accent group-hover:text-black"><Arrow diagonal /></span>
-                </div>
-              </article>
-            ))}
-          </div>
+          <RaceCalendar />
         </div>
       </section>
 
