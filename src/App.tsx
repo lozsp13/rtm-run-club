@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { trainings } from "./data/events";
+import { trainings, trainingMonth } from "./data/events";
 import RaceCalendar from "./components/RaceCalendar";
 
 function Arrow({ diagonal = false }: { diagonal?: boolean }) {
@@ -99,7 +99,7 @@ export default function App() {
 
       <section id="treinos" className="px-5 py-24 md:px-10 md:py-32">
         <div className="mx-auto max-w-[1500px]">
-          <SectionLabel number="01">AGENDA / MAIO 2025</SectionLabel>
+          <SectionLabel number="01">AGENDA / {trainingMonth.toUpperCase()}</SectionLabel>
           <div className="mb-12 flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
             <h2 className="max-w-4xl text-[clamp(4rem,9vw,8.5rem)] leading-[.88]">TREINOS<br />DO MÊS</h2>
             <p className="max-w-sm text-sm leading-relaxed text-zinc-600">
@@ -107,7 +107,18 @@ export default function App() {
             </p>
           </div>
           <div className="border-t-2 border-black">
-            {trainings.map((training, index) => (
+            {trainings.length === 0 ? (
+              <div className="grid gap-6 border-b border-zinc-400 py-10 md:grid-cols-[1fr_auto] md:items-end md:py-14">
+                <div>
+                  <p className="font-display text-[clamp(3.5rem,8vw,7rem)] leading-[.88]">{trainingMonth.toUpperCase()}</p>
+                  <p className="mt-4 text-[11px] font-bold tracking-[.18em] text-zinc-500">DATAS DOS TREINOS EM BREVE</p>
+                </div>
+                <p className="max-w-sm text-sm leading-relaxed text-zinc-600">
+                  A agenda do mês ainda está sendo fechada. Entre no clube para ser avisado assim que os treinos forem confirmados.
+                </p>
+              </div>
+            ) : (
+              trainings.map((training, index) => (
               <article key={training.day} className="training-row group grid cursor-pointer grid-cols-[72px_1fr_auto] items-center gap-4 border-b border-zinc-400 py-6 md:grid-cols-[120px_1.2fr_1fr_100px] md:gap-8 md:py-8">
                 <div className="flex items-baseline gap-2">
                   <span className="font-display text-5xl md:text-7xl">{training.day}</span>
@@ -127,7 +138,8 @@ export default function App() {
                 </div>
                 {index === 2 && <span className="col-span-3 -mt-2 w-max rotate-[-2deg] bg-black px-2 py-1 text-[9px] font-bold tracking-[.12em] text-accent md:col-start-2 md:col-span-1">DEPOIS TEM CERVEJA ↗</span>}
               </article>
-            ))}
+              ))
+            )}
           </div>
         </div>
       </section>

@@ -25,11 +25,11 @@ export const racesUpdatedAt = "15/12/2026"
 
 const E = "https://esportividade.com.br/evento/"
 
+// Mês exibido na agenda de treinos. Enquanto a lista estiver vazia, o site mostra "datas em breve".
+export const trainingMonth = "Janeiro 2027"
+
 export const trainings: Training[] = [
-  { day: "06", week: "TER", title: "EASY RUN", detail: "5 KM · PACE LIVRE", place: "PRAÇA DO PÔR DO SOL", time: "19:30" },
-  { day: "13", week: "TER", title: "SPEED NIGHT", detail: "TIROS · 8 × 400 M", place: "IBIRAPUERA, PORTÃO 7", time: "19:30" },
-  { day: "20", week: "TER", title: "SOCIAL RUN", detail: "6 KM · TODOS OS NÍVEIS", place: "LARGO DA BATATA", time: "19:30" },
-  { day: "27", week: "TER", title: "LONG & LOUD", detail: "10 KM · PACE 5:30–6:30", place: "PACAEMBU", time: "07:00" },
+  // Exemplo: { day: "06", week: "TER", title: "EASY RUN", detail: "5 KM · PACE LIVRE", place: "PRAÇA DO PÔR DO SOL", time: "19:30" },
 ]
 
 export const races: Race[] = [
