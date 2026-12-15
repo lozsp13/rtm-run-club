@@ -21,6 +21,8 @@ function SectionLabel({ number, children, dark = false }: { number: string; chil
 }
 
 const base = import.meta.env.BASE_URL;
+// Mude para true para voltar a mostrar a seção de produtos (Run Gear).
+const SHOW_PRODUCTS = false;
 
 export default function App() {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -37,7 +39,7 @@ export default function App() {
           <nav className="hidden items-center gap-8 text-[11px] font-bold tracking-[.18em] lg:flex">
             <a className="nav-link" href="#treinos">TREINOS</a>
             <a className="nav-link" href="#provas">PROVAS</a>
-            <a className="nav-link" href="#produtos">PRODUTOS</a>
+            {SHOW_PRODUCTS && <a className="nav-link" href="#produtos">PRODUTOS</a>}
             <a className="nav-link" href="#sobre">SOBRE NÓS</a>
           </nav>
           <div className="flex items-center gap-5">
@@ -58,7 +60,7 @@ export default function App() {
         </div>
         {menuOpen && (
           <nav className="border-t border-white/20 bg-black px-5 py-8 text-4xl font-display lg:hidden">
-            {["TREINOS", "PROVAS", "PRODUTOS", "SOBRE"].map((item) => (
+            {["TREINOS", "PROVAS", ...(SHOW_PRODUCTS ? ["PRODUTOS"] : []), "SOBRE"].map((item) => (
               <a key={item} className="block border-b border-white/20 py-4" href={`#${item === "SOBRE" ? "sobre" : item.toLowerCase()}`} onClick={() => setMenuOpen(false)}>
                 {item}
               </a>
@@ -156,6 +158,7 @@ export default function App() {
         </div>
       </section>
 
+      {SHOW_PRODUCTS && (
       <section id="produtos" className="px-5 py-24 md:px-10 md:py-32">
         <div className="mx-auto max-w-[1500px]">
           <SectionLabel number="03">UNIFORME NÃO. IDENTIDADE.</SectionLabel>
@@ -189,6 +192,7 @@ export default function App() {
           </div>
         </div>
       </section>
+      )}
 
       <section id="sobre" className="relative bg-[#deddd7] px-5 py-24 md:px-10 md:py-32">
         <div className="mx-auto grid max-w-[1500px] gap-12 lg:grid-cols-2 lg:gap-20">
@@ -239,7 +243,7 @@ export default function App() {
               <p className="mt-4 max-w-xs text-xs leading-relaxed text-zinc-500">RUNNING PEOPLE MATCH.<br />SÃO PAULO, BRASIL.</p>
             </div>
             <div className="grid grid-cols-2 gap-6 text-xs font-bold tracking-wider">
-              <div className="space-y-3"><a className="block hover:text-accent" href="#treinos">TREINOS</a><a className="block hover:text-accent" href="#provas">PROVAS</a><a className="block hover:text-accent" href="#produtos">LOJA</a></div>
+              <div className="space-y-3"><a className="block hover:text-accent" href="#treinos">TREINOS</a><a className="block hover:text-accent" href="#provas">PROVAS</a>{SHOW_PRODUCTS && <a className="block hover:text-accent" href="#produtos">LOJA</a>}</div>
               <div className="space-y-3"><a className="block hover:text-accent" href="#sobre">SOBRE</a><a className="block hover:text-accent" href="#join">INSTAGRAM</a><a className="block hover:text-accent" href="#join">STRAVA</a></div>
             </div>
             <div>
