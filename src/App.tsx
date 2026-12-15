@@ -90,8 +90,8 @@ export default function App() {
         </div>
         <div className="ticker absolute bottom-0 flex w-full overflow-hidden border-y border-white/20 bg-accent py-3 text-black">
           <div className="ticker-content flex min-w-max items-center gap-8 text-sm font-bold tracking-[.16em]">
-            <span>CORRA JUNTO</span><b>✦</b><span>CHEGUE JUNTO</span><b>✦</b><span>SEM PACE MÍNIMO</span><b>✦</b><span>TODA TERÇA</span><b>✦</b>
-            <span>CORRA JUNTO</span><b>✦</b><span>CHEGUE JUNTO</span><b>✦</b><span>SEM PACE MÍNIMO</span><b>✦</b><span>TODA TERÇA</span><b>✦</b>
+            <span>CORRA JUNTO</span><b>✦</b><span>CHEGUE JUNTO</span><b>✦</b><span>SEM PACE MÍNIMO</span><b>✦</b><span>TODA SEMANA</span><b>✦</b>
+            <span>CORRA JUNTO</span><b>✦</b><span>CHEGUE JUNTO</span><b>✦</b><span>SEM PACE MÍNIMO</span><b>✦</b><span>TODA SEMANA</span><b>✦</b>
           </div>
         </div>
       </section>
