@@ -201,7 +201,7 @@ export default function App() {
             <SectionLabel number="04">SOBRE NÓS</SectionLabel>
             <h2 className="text-[clamp(4rem,7vw,7rem)] leading-[.88]">COMEÇOU<br />COM UM<br /><span className="text-outline-dark">MATCH.</span></h2>
             <div className="mt-10 max-w-xl space-y-5 text-base leading-relaxed text-zinc-700">
-              <p className="text-xl font-bold leading-snug text-black">O RTM nasceu de um app de encontros para pessoas que se movimentam. A química saiu da tela e foi para a rua.</p>
+              <p className="text-xl font-bold leading-snug text-black">O RTM nasceu de gente que se movimenta e queria mais do que correr sozinha. A química começou num treino e não parou mais.</p>
               <p>Hoje somos um clube feito para criar conexões reais, sem pressão, sem pose e sem precisar fingir que você ama acordar às 5 da manhã.</p>
               <p>Performance importa. Mas o que faz a gente voltar é quem corre do lado.</p>
             </div>
