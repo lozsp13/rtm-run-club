@@ -87,12 +87,34 @@ write("blog", page({
   body: `<h1>Blog RTM</h1><ul>${list}</ul>`,
 }));
 
+// Desafios (lidos de src/data/challenges.ts)
+const chSrc = readFileSync("src/data/challenges.ts", "utf8");
+const field = (block, k) => (new RegExp(`${k}: "([^"]*)"`).exec(block) || [])[1] || "";
+const chBlocks = chSrc.split(/\n  \{\n/).slice(1);
+const challenges = chBlocks.map((b) => ({ slug: field(b, "slug"), title: field(b, "title"), tagline: field(b, "tagline"), intro: field(b, "intro"), cover: field(b, "cover") })).filter((c) => c.slug);
+for (const c of challenges) {
+  write(`desafios/${c.slug}`, page({
+    title: `Desafio ${c.title} | RTM Run Club`,
+    description: `${c.tagline}. ${c.intro}`,
+    path: `/desafios/${c.slug}`,
+    image: c.cover || "/assets/rpm-run-hero.jpg",
+    body: `<h1>Desafio ${esc(c.title)}</h1><p>${esc(c.tagline)}</p><p>${esc(c.intro)}</p>`,
+  }));
+}
+write("desafios", page({
+  title: "Desafios | RTM Run Club",
+  description: "Desafios do RTM Run Club no Strava: regras, inscrição e ranking atualizado todo dia.",
+  path: "/desafios",
+  image: "/assets/rpm-run-hero.jpg",
+  body: `<h1>Desafios RTM</h1><ul>${challenges.map((c) => `<li><a href="/desafios/${c.slug}">${esc(c.title)}</a></li>`).join("")}</ul>`,
+}));
+
 // Sitemap e robots
-const urls = ["/", "/blog", ...posts.map((p) => `/blog/${p.slug}`)];
+const urls = ["/", "/blog", ...posts.map((p) => `/blog/${p.slug}`), "/desafios", ...challenges.map((c) => `/desafios/${c.slug}`)];
 writeFileSync(
   join(DIST, "sitemap.xml"),
   `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u) => `  <url><loc>${SITE}${u === "/" ? "" : u}</loc></url>`).join("\n")}\n</urlset>\n`,
 );
 writeFileSync(join(DIST, "robots.txt"), `User-agent: *\nAllow: /\nSitemap: ${SITE}/sitemap.xml\n`);
 
-console.log(`prerender: ${posts.length} post(s), blog, sitemap e robots gerados`);
+console.log(`prerender: ${posts.length} post(s), ${challenges.length} desafio(s), sitemap e robots gerados`);

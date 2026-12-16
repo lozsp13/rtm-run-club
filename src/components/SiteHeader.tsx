@@ -5,6 +5,7 @@ const LINKS = [
   { label: "TREINOS", href: "/#treinos" },
   { label: "PROVAS", href: "/#provas" },
   ...(SHOW_PRODUCTS ? [{ label: "PRODUTOS", href: "/#produtos" }] : []),
+  { label: "DESAFIOS", href: "/desafios" },
   { label: "BLOG", href: "/blog" },
   { label: "SOBRE NÓS", href: "/#sobre" },
 ];

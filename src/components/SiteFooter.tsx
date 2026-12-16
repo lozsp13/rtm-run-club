@@ -14,12 +14,13 @@ export default function SiteFooter() {
               <a className="block hover:text-accent" href="/#treinos">TREINOS</a>
               <a className="block hover:text-accent" href="/#provas">PROVAS</a>
               {SHOW_PRODUCTS && <a className="block hover:text-accent" href="/#produtos">LOJA</a>}
+              <a className="block hover:text-accent" href="/desafios">DESAFIOS</a>
               <a className="block hover:text-accent" href="/blog">BLOG</a>
             </div>
             <div className="space-y-3">
               <a className="block hover:text-accent" href="/#sobre">SOBRE</a>
               <a className="block hover:text-accent" href="/#join">INSTAGRAM</a>
-              <a className="block hover:text-accent" href="/#join">STRAVA</a>
+              <a className="block hover:text-accent" href="https://www.strava.com/clubs/rtmrunclub" target="_blank" rel="noopener noreferrer">STRAVA</a>
             </div>
           </div>
         </div>

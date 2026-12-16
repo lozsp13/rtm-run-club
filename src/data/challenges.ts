@@ -1,0 +1,55 @@
+// Desafios do clube. Para atualizar o ranking, preencha "participants":
+// cada pessoa tem o nome, o link do Strava (opcional) e os minutos por dia,
+// com a data no formato "AAAA-MM-DD". Exemplo:
+// { name: "Leandro", strava: "https://www.strava.com/athletes/123", minutes: { "2026-12-17": 45, "2026-12-18": 32 } }
+// Um dia vale quando tem pelo menos "minMinutes" minutos.
+
+export type Participant = {
+  name: string;
+  strava?: string;
+  minutes: Record<string, number>;
+};
+
+export type Challenge = {
+  slug: string;
+  title: string;
+  tagline: string;
+  intro: string;
+  start: string; // AAAA-MM-DD
+  end: string; // AAAA-MM-DD
+  goalDays: number;
+  minMinutes: number;
+  activities: string;
+  outro: string;
+  cover: string;
+  updatedAt: string | null; // ex.: "18/12/2026 às 00h00"
+  participants: Participant[];
+};
+
+export const STRAVA_CLUB_URL = "https://www.strava.com/clubs/rtmrunclub";
+
+// Inscrição (Google Forms da conta do clube)
+export const SIGNUP_FORM = {
+  action: "https://docs.google.com/forms/d/e/1FAIpQLSfstHApHZQvtdg91Y6PtJcfWvVzqikUCmlu-0-wTP8oGsmLGw/formResponse",
+  view: "https://docs.google.com/forms/d/e/1FAIpQLSfstHApHZQvtdg91Y6PtJcfWvVzqikUCmlu-0-wTP8oGsmLGw/viewform",
+  name: "entry.1244672990",
+  strava: "entry.4630026",
+};
+
+export const challenges: Challenge[] = [
+  {
+    slug: "guarda-o-balde",
+    title: "Guarda o Balde",
+    tagline: "5 dias ativos antes da ceia",
+    intro: "O fim de ano chegou, e todo mundo sabe que o balde vai ser chutado. Então bora guardar ele antes.",
+    start: "2026-12-17",
+    end: "2026-12-24",
+    goalDays: 5,
+    minMinutes: 40,
+    activities: "Vale corrida, caminhada, bike, academia, natação, o que te fizer se movimentar.",
+    outro: "Depois disso a ceia está liberada, e o balde pode ser chutado sem culpa.",
+    cover: "/assets/rpm-run-hero.jpg",
+    updatedAt: null,
+    participants: [],
+  },
+];
