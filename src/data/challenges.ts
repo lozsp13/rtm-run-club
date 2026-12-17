@@ -64,6 +64,8 @@ export const challenges: Challenge[] = [
       { name: "Margareth Janduci", minutes: { "2026-12-17": 48 } },
       { name: "Cláudia Patty", minutes: { "2026-12-17": 27 }, calories: { "2026-12-17": 193 } },
       { name: "Amanda Godoy", minutes: { "2026-12-17": 51 } },
+      { name: "Adriana", minutes: {} },
+      { name: "Rafael Silva", minutes: {} },
     ],
   },
 ];
