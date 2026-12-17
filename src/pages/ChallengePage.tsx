@@ -134,7 +134,7 @@ function Ranking({ c }: { c: Challenge }) {
           </div>
         )}
         <div className="mt-6 flex flex-wrap justify-between gap-3 text-xs text-zinc-500">
-          <span>✓ = dia com {c.minMinutes} minutos ou mais. O número mostra os minutos do dia.</span>
+          <span>✓ = dia com {c.minMinutes} minutos ou mais, somando todas as atividades do dia. O número mostra os minutos do dia.</span>
           <span>{c.updatedAt ? `Atualizado em ${c.updatedAt}` : "O ranking é atualizado a cada 6 horas."}</span>
         </div>
       </div>
@@ -196,7 +196,7 @@ export default function ChallengePage({ slug }: { slug: string }) {
               {[
                 ["Entre no clube RTM no Strava.", <a key="l" href={STRAVA_CLUB_URL} target="_blank" rel="noopener noreferrer" className="mt-1 inline-flex items-center gap-2 text-sm font-bold underline decoration-accent decoration-2 underline-offset-4">strava.com/clubs/rtmrunclub <Arrow diagonal /></a>],
                 ["Faça sua inscrição com seu nome e o link do seu perfil no Strava.", null],
-                [`Seja ativo em ${c.goalDays} dias, com no mínimo ${c.minMinutes} minutos de atividade em cada um. ${c.activities}`, null],
+                [`Seja ativo em ${c.goalDays} dias, com no mínimo ${c.minMinutes} minutos de atividade em cada um. Vale somar todas as atividades do mesmo dia. ${c.activities}`, null],
                 ["Registre as atividades no Strava durante o desafio. O ranking é atualizado a cada 6 horas.", null],
               ].map(([t, extra], i) => (
                 <li key={i} className="flex gap-5">

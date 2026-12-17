@@ -2,7 +2,8 @@
 // cada pessoa tem o nome, o link do Strava (opcional) e os minutos por dia,
 // com a data no formato "AAAA-MM-DD". Exemplo:
 // { name: "Leandro", strava: "https://www.strava.com/athletes/123", minutes: { "2026-12-17": 45, "2026-12-18": 32 } }
-// Um dia vale quando tem pelo menos "minMinutes" minutos.
+// Um dia vale quando tem pelo menos "minMinutes" minutos, somando todas as atividades do dia.
+// Calorias também são a soma do dia.
 // "calories" é opcional: calorias por dia, só quando aparecem no Strava.
 // O ranking é atualizado a cada 6 horas.
 
