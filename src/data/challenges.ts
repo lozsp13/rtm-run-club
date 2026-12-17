@@ -52,7 +52,7 @@ export const challenges: Challenge[] = [
     cover: "/assets/rpm-run-hero.jpg",
     updatedAt: "17/12/2026 às 10h44",
     participants: [
-      { name: "Amandinha", minutes: {} },
+      { name: "Amanda Araújo", minutes: {} },
       { name: "Andrea Greco", minutes: { "2026-12-17": 53 } },
       { name: "Lucas Correia Oliveira", minutes: {} },
       { name: "Valmira Amanajas pinheiro", minutes: {} },
