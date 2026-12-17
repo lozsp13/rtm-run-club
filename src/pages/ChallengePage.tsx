@@ -95,6 +95,7 @@ function Ranking({ c }: { c: Challenge }) {
                   ))}
                   <th className="px-3 py-3 text-center">DIAS</th>
                   <th className="px-3 py-3 text-right">TOTAL</th>
+                  <th className="px-3 py-3 text-right">KCAL</th>
                   <th className="py-3 pl-3 text-right">STATUS</th>
                 </tr>
               </thead>
@@ -122,6 +123,7 @@ function Ranking({ c }: { c: Challenge }) {
                     })}
                     <td className="px-3 py-4 text-center font-display text-3xl">{r.validDays}<span className="text-lg text-zinc-400">/{c.goalDays}</span></td>
                     <td className="px-3 py-4 text-right text-sm font-bold">{fmtMin(r.total)}</td>
+                    <td className="px-3 py-4 text-right text-sm font-bold">{r.calories && Object.keys(r.calories).length ? Object.values(r.calories).reduce((a, b) => a + b, 0) : "-"}</td>
                     <td className="py-4 pl-3 text-right">
                       <span className={`whitespace-nowrap px-2 py-1 text-[10px] font-bold tracking-[.14em] ${r.done ? "bg-accent text-black" : "border border-zinc-400 text-zinc-500"}`}>{r.done ? "COMPLETOU" : "EM ANDAMENTO"}</span>
                     </td>

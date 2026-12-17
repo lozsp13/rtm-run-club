@@ -3,12 +3,14 @@
 // com a data no formato "AAAA-MM-DD". Exemplo:
 // { name: "Leandro", strava: "https://www.strava.com/athletes/123", minutes: { "2026-12-17": 45, "2026-12-18": 32 } }
 // Um dia vale quando tem pelo menos "minMinutes" minutos.
+// "calories" é opcional: calorias por dia, só quando aparecem no Strava.
 // O ranking é atualizado a cada 6 horas.
 
 export type Participant = {
   name: string;
   strava?: string;
   minutes: Record<string, number>;
+  calories?: Record<string, number>; // calorias por dia, quando o Strava mostra
 };
 
 export type Challenge = {
@@ -50,7 +52,7 @@ export const challenges: Challenge[] = [
     activities: "Vale corrida, caminhada, bike, academia, natação, o que te fizer se movimentar.",
     outro: "Depois disso a ceia está liberada, e o balde pode ser chutado sem culpa.",
     cover: "/assets/rpm-run-hero.jpg",
-    updatedAt: "17/12/2026 às 10h44",
+    updatedAt: "17/12/2026 às 13h22",
     participants: [
       { name: "Amanda Araújo", minutes: {} },
       { name: "Andrea Greco", minutes: { "2026-12-17": 53 } },
@@ -59,6 +61,8 @@ export const challenges: Challenge[] = [
       { name: "TATHIANA SANTOS JANUARIO", minutes: { "2026-12-17": 44 } },
       { name: "FERNANDA RIBEIRO LOBAO FACHAS", minutes: {} },
       { name: "Margareth Janduci", minutes: { "2026-12-17": 48 } },
+      { name: "Cláudia Patty", minutes: { "2026-12-17": 27 }, calories: { "2026-12-17": 193 } },
+      { name: "Amanda Godoy", minutes: { "2026-12-17": 51 } },
     ],
   },
 ];
