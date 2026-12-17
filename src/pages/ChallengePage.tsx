@@ -69,7 +69,7 @@ function Ranking({ c }: { c: Challenge }) {
   return (
     <section id="ranking" className="px-5 py-24 md:px-10">
       <div className="mx-auto max-w-[1500px]">
-        <SectionLabel number="02">RANKING / ATUALIZADO DIARIAMENTE</SectionLabel>
+        <SectionLabel number="02">RANKING / ATUALIZADO A CADA 6 HORAS</SectionLabel>
         <div className="mb-10 flex flex-wrap items-end justify-between gap-6">
           <h2 className="text-[clamp(3.5rem,8vw,7rem)] leading-[.86]">RANKING<br /><span className="text-outline-dark">DO DESAFIO.</span></h2>
           <div className="flex gap-8 text-right">
@@ -81,7 +81,7 @@ function Ranking({ c }: { c: Challenge }) {
         {rows.length === 0 ? (
           <div className="border border-dashed border-zinc-400 px-6 py-16 text-center">
             <p className="text-4xl leading-none">O RANKING ABRE EM {shortDate(c.start)}.</p>
-            <p className="mx-auto mt-4 max-w-md text-sm text-zinc-600">Os resultados entram aqui todo dia, à meia-noite. Faça sua inscrição e registre suas atividades no Strava.</p>
+            <p className="mx-auto mt-4 max-w-md text-sm text-zinc-600">Os resultados entram aqui a cada 6 horas. Faça sua inscrição e registre suas atividades no Strava.</p>
           </div>
         ) : (
           <div className="-mx-5 overflow-x-auto px-5 md:mx-0 md:px-0">
@@ -133,7 +133,7 @@ function Ranking({ c }: { c: Challenge }) {
         )}
         <div className="mt-6 flex flex-wrap justify-between gap-3 text-xs text-zinc-500">
           <span>✓ = dia com {c.minMinutes} minutos ou mais. O número mostra os minutos do dia.</span>
-          <span>{c.updatedAt ? `Atualizado em ${c.updatedAt}` : "Primeira atualização em 18/12, à meia-noite."}</span>
+          <span>{c.updatedAt ? `Atualizado em ${c.updatedAt}` : "O ranking é atualizado a cada 6 horas."}</span>
         </div>
       </div>
     </section>
@@ -195,7 +195,7 @@ export default function ChallengePage({ slug }: { slug: string }) {
                 ["Entre no clube RTM no Strava.", <a key="l" href={STRAVA_CLUB_URL} target="_blank" rel="noopener noreferrer" className="mt-1 inline-flex items-center gap-2 text-sm font-bold underline decoration-accent decoration-2 underline-offset-4">strava.com/clubs/rtmrunclub <Arrow diagonal /></a>],
                 ["Faça sua inscrição com seu nome e o link do seu perfil no Strava.", null],
                 [`Seja ativo em ${c.goalDays} dias, com no mínimo ${c.minMinutes} minutos de atividade em cada um. ${c.activities}`, null],
-                ["Registre as atividades no Strava durante o desafio. O ranking é atualizado todo dia, à meia-noite.", null],
+                ["Registre as atividades no Strava durante o desafio. O ranking é atualizado a cada 6 horas.", null],
               ].map(([t, extra], i) => (
                 <li key={i} className="flex gap-5">
                   <span className="font-display text-4xl leading-none text-accent">{String(i + 1).padStart(2, "0")}</span>

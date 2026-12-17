@@ -3,6 +3,7 @@
 // com a data no formato "AAAA-MM-DD". Exemplo:
 // { name: "Leandro", strava: "https://www.strava.com/athletes/123", minutes: { "2026-12-17": 45, "2026-12-18": 32 } }
 // Um dia vale quando tem pelo menos "minMinutes" minutos.
+// O ranking é atualizado a cada 6 horas.
 
 export type Participant = {
   name: string;
@@ -49,7 +50,15 @@ export const challenges: Challenge[] = [
     activities: "Vale corrida, caminhada, bike, academia, natação, o que te fizer se movimentar.",
     outro: "Depois disso a ceia está liberada, e o balde pode ser chutado sem culpa.",
     cover: "/assets/rpm-run-hero.jpg",
-    updatedAt: null,
-    participants: [],
+    updatedAt: "17/12/2026 às 10h30",
+    participants: [
+      { name: "Amandinha", minutes: {} },
+      { name: "Andrea Greco", minutes: {} },
+      { name: "Lucas Correia Oliveira", minutes: {} },
+      { name: "Valmira Amanajas pinheiro", minutes: {} },
+      { name: "TATHIANA SANTOS JANUARIO", minutes: {} },
+      { name: "FERNANDA RIBEIRO LOBAO FACHAS", minutes: {} },
+      { name: "Margareth Janduci", minutes: {} },
+    ],
   },
 ];
