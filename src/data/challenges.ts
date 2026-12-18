@@ -53,10 +53,10 @@ export const challenges: Challenge[] = [
     activities: "Vale corrida, caminhada, bike, academia, natação, o que te fizer se movimentar.",
     outro: "Depois disso a ceia está liberada, e o balde pode ser chutado sem culpa.",
     cover: "/assets/rpm-run-hero.jpg",
-    updatedAt: "18/12/2026 às 8h40",
+    updatedAt: "18/12/2026 às 10h05",
     participants: [
       { name: "Amanda Araújo", minutes: {} },
-      { name: "Andrea Greco", minutes: { "2026-12-17": 53 } },
+      { name: "Andrea Greco", minutes: { "2026-12-17": 53, "2026-12-18": 47 } },
       { name: "Lucas Correia Oliveira", minutes: { "2026-12-17": 52 }, calories: { "2026-12-17": 390 } },
       { name: "Valmira Amanajas pinheiro", minutes: {} },
       { name: "TATHIANA SANTOS JANUARIO", minutes: { "2026-12-17": 44 } },
