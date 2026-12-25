@@ -65,11 +65,12 @@ function Ranking({ c }: { c: Challenge }) {
   const days = challengeDays(c);
   const rows = ranking(c);
   const done = rows.filter((r) => r.done).length;
+  const ended = c.updatedAt?.includes("resultado final") ?? false;
 
   return (
     <section id="ranking" className="px-5 py-24 md:px-10">
       <div className="mx-auto max-w-[1500px]">
-        <SectionLabel number="02">RANKING / ATUALIZADO A CADA 6 HORAS</SectionLabel>
+        <SectionLabel number="02">{ended ? "RANKING / RESULTADO FINAL" : "RANKING / ATUALIZADO A CADA 6 HORAS"}</SectionLabel>
         <div className="mb-10 flex flex-wrap items-end justify-between gap-6">
           <h2 className="text-[clamp(3.5rem,8vw,7rem)] leading-[.86]">RANKING<br /><span className="text-outline-dark">DO DESAFIO.</span></h2>
           <div className="flex gap-8 text-right">
@@ -125,7 +126,7 @@ function Ranking({ c }: { c: Challenge }) {
                     <td className="px-3 py-4 text-right text-sm font-bold">{fmtMin(r.total)}</td>
                     <td className="px-3 py-4 text-right text-sm font-bold">{r.calories && Object.keys(r.calories).length ? Object.values(r.calories).reduce((a, b) => a + b, 0) : "-"}</td>
                     <td className="py-4 pl-3 text-right">
-                      <span className={`whitespace-nowrap px-2 py-1 text-[10px] font-bold tracking-[.14em] ${r.done ? "bg-accent text-black" : "border border-zinc-400 text-zinc-500"}`}>{r.done ? "COMPLETOU" : "EM ANDAMENTO"}</span>
+                      <span className={`whitespace-nowrap px-2 py-1 text-[10px] font-bold tracking-[.14em] ${r.done ? "bg-accent text-black" : "border border-zinc-400 text-zinc-500"}`}>{r.done ? "COMPLETOU" : ended ? "NÃO COMPLETOU" : "EM ANDAMENTO"}</span>
                     </td>
                   </tr>
                 ))}
