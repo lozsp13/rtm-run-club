@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import SiteHeader from "../components/SiteHeader";
 import SiteFooter from "../components/SiteFooter";
 import { PostCard } from "../components/BlogTeaser";
-import { Arrow, WHATSAPP_URL } from "../components/ui";
+import { Arrow } from "../components/ui";
 import { findPost, posts } from "../blog/posts";
 
 export default function BlogPost({ slug }: { slug: string }) {
@@ -74,7 +74,7 @@ export default function BlogPost({ slug }: { slug: string }) {
       <section className="bg-accent px-5 py-16 text-center md:px-10">
         <p className="text-[11px] font-bold tracking-[.2em]">BORA CORRER JUNTO?</p>
         <h2 className="mt-3 text-[clamp(3rem,7vw,5.5rem)] leading-[.9]">VEM PRO RTM.</h2>
-        <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className="mt-8 inline-flex items-center gap-4 bg-black px-8 py-5 text-xs font-bold tracking-[.16em] text-white transition hover:-translate-y-1 hover:shadow-[8px_8px_0_#fff]">
+        <a href="/cadastro" className="mt-8 inline-flex items-center gap-4 bg-black px-8 py-5 text-xs font-bold tracking-[.16em] text-white transition hover:-translate-y-1 hover:shadow-[8px_8px_0_#fff]">
           QUERO ENTRAR NO CLUBE <Arrow />
         </a>
       </section>
