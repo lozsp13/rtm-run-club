@@ -232,6 +232,45 @@
   margin-block: 2em;
 }
 
+.post-body table {
+  display: block;
+  width: 100%;
+  overflow-x: auto;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+.post-body th,
+.post-body td {
+  border-bottom: 1px solid #d4d4d8;
+  padding: 0.7em 0.9em;
+  text-align: left;
+  vertical-align: top;
+}
+.post-body th {
+  border-bottom: 2px solid #0a0a0a;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.post-body li:has(> input[type="checkbox"])::before {
+  content: none;
+}
+.post-body li > input[type="checkbox"] {
+  margin-right: 0.6em;
+  accent-color: #b89cff;
+}
+.post-body hr {
+  border: 0;
+  border-top: 1px solid #d4d4d8;
+  margin-block: 2.5em;
+}
+.post-body em {
+  color: #52525b;
+}
+
 section[id] {
   scroll-margin-top: 72px;
 }
