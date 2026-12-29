@@ -190,6 +190,12 @@ export default function App() {
           >
             QUERO ENTRAR NO CLUBE <Arrow />
           </a>
+          <a
+            href="/cadastro"
+            className="mt-4 flex w-fit mx-auto items-center justify-center gap-3 border-b-2 border-black pb-1 text-xs font-bold tracking-[.16em] transition hover:-translate-y-0.5"
+          >
+            FAZER MEU CADASTRO DE MEMBRO <Arrow />
+          </a>
         </div>
       </section>
 

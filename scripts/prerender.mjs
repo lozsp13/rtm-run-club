@@ -109,8 +109,17 @@ write("desafios", page({
   body: `<h1>Desafios RTM</h1><ul>${challenges.map((c) => `<li><a href="/desafios/${c.slug}">${esc(c.title)}</a></li>`).join("")}</ul>`,
 }));
 
+// Cadastro
+write("cadastro", page({
+  title: "Cadastro | RTM Run Club",
+  description: "Faça seu cadastro de membro do RTM Run Club, clube de corrida de São Paulo.",
+  path: "/cadastro",
+  image: "/assets/rpm-run-hero.jpg",
+  body: `<h1>Cadastro de membros</h1><p>Faça parte do RTM Run Club.</p>`,
+}));
+
 // Sitemap e robots
-const urls = ["/", "/blog", ...posts.map((p) => `/blog/${p.slug}`), "/desafios", ...challenges.map((c) => `/desafios/${c.slug}`)];
+const urls = ["/", "/blog", ...posts.map((p) => `/blog/${p.slug}`), "/desafios", ...challenges.map((c) => `/desafios/${c.slug}`), "/cadastro"];
 writeFileSync(
   join(DIST, "sitemap.xml"),
   `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u) => `  <url><loc>${SITE}${u === "/" ? "" : u}</loc></url>`).join("\n")}\n</urlset>\n`,

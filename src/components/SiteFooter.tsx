@@ -15,6 +15,7 @@ export default function SiteFooter() {
               <a className="block hover:text-accent" href="/#provas">PROVAS</a>
               {SHOW_PRODUCTS && <a className="block hover:text-accent" href="/#produtos">LOJA</a>}
               <a className="block hover:text-accent" href="/desafios">DESAFIOS</a>
+              <a className="block hover:text-accent" href="/cadastro">CADASTRO</a>
               <a className="block hover:text-accent" href="/blog">BLOG</a>
             </div>
             <div className="space-y-3">

@@ -5,9 +5,10 @@ import BlogIndex from "./pages/BlogIndex";
 import BlogPost from "./pages/BlogPost";
 import ChallengesIndex from "./pages/ChallengesIndex";
 import ChallengePage from "./pages/ChallengePage";
+import SignupPage from "./pages/SignupPage";
 import "./index.css";
 
-// Rotas simples: /blog, /blog/<post>, /desafios, /desafios/<desafio> e a home.
+// Rotas simples: /blog, /blog/<post>, /desafios, /desafios/<desafio>, /cadastro e a home.
 const path = location.pathname.replace(/\/+$/, "") || "/";
 const postMatch = /^\/blog\/([^/]+)$/.exec(path);
 
@@ -21,6 +22,8 @@ const page = postMatch ? (
   <ChallengePage slug={decodeURIComponent(challengeMatch[1])} />
 ) : path === "/desafios" ? (
   <ChallengesIndex />
+) : path === "/cadastro" ? (
+  <SignupPage />
 ) : (
   <App />
 );
