@@ -11,6 +11,7 @@ const FORM = {
   email: "entry.2041021515",
   cpf: "entry.1192221019",
   consent: "entry.1091803069",
+  marketing: "entry.1755282297",
 };
 
 const digits = (v: string) => v.replace(/\D/g, "");
@@ -46,6 +47,7 @@ function validCpf(v: string) {
 export default function SignupPage() {
   const [f, setF] = useState({ name: "", whatsapp: "", email: "", cpf: "" });
   const [consent, setConsent] = useState(false);
+  const [marketing, setMarketing] = useState(false);
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [state, setState] = useState<"idle" | "sending" | "ok" | "error">("idle");
 
@@ -70,12 +72,14 @@ export default function SignupPage() {
     if (Object.keys(e).length) return;
     setState("sending");
     try {
+      const now = new Date().toLocaleString("pt-BR", { timeZone: "America/Sao_Paulo" });
       const body = new URLSearchParams({
         [FORM.name]: f.name.trim(),
         [FORM.whatsapp]: f.whatsapp,
         [FORM.email]: f.email.trim().toLowerCase(),
         [FORM.cpf]: maskCpf(f.cpf),
-        [FORM.consent]: `Sim, em ${new Date().toLocaleString("pt-BR", { timeZone: "America/Sao_Paulo" })}`,
+        [FORM.consent]: `Sim, em ${now}`,
+        [FORM.marketing]: marketing ? `Sim, em ${now}` : "Não",
       });
       await fetch(FORM.action, { method: "POST", mode: "no-cors", body });
       setState("ok");
@@ -97,7 +101,7 @@ export default function SignupPage() {
             <SectionLabel number="RTM">CADASTRO / MEMBROS</SectionLabel>
             <h1 className="mb-8 text-[clamp(4.5rem,11vw,10rem)] leading-[.86]">FAÇA PARTE<br /><span className="text-outline-dark">DO CLUBE.</span></h1>
             <p className="max-w-lg text-lg text-zinc-700">Preencha seus dados para entrar na lista de membros do RTM Run Club. É rápido, e depois é só cair no grupo e aparecer nos encontros.</p>
-            <p className="mt-6 max-w-lg text-sm text-zinc-500">Seus dados ficam só com a organização do clube e são usados para o cadastro e para falar com você sobre treinos, provas e eventos do RTM. Nada é vendido ou compartilhado.</p>
+            <p className="mt-6 max-w-lg text-sm text-zinc-500">Seus dados ficam só com a organização do clube e são usados para o cadastro e para falar com você sobre treinos, provas e eventos do RTM. Newsletter e novidades só se você marcar a opção. Nada é vendido ou compartilhado.</p>
           </div>
 
           <div className="h-fit bg-black p-8 text-white md:p-12">
@@ -136,6 +140,10 @@ export default function SignupPage() {
                   <span>Autorizo o RTM Run Club a guardar meus dados para o cadastro de membros e a falar comigo sobre as atividades do clube.</span>
                 </label>
                 {err("consent")}
+                <label className="flex cursor-pointer gap-3 text-sm text-zinc-300">
+                  <input type="checkbox" checked={marketing} onChange={(e) => setMarketing(e.target.checked)} className="mt-1 h-4 w-4 shrink-0 accent-[#b89cff]" />
+                  <span>Quero receber a newsletter do RTM e novidades sobre provas, descontos, parceiros e ações do clube por e-mail e WhatsApp. <span className="text-zinc-500">(Opcional. Dá para cancelar quando quiser.)</span></span>
+                </label>
                 {state === "error" && <p className="text-sm text-red-400">Não deu certo agora. Tente de novo em alguns segundos.</p>}
                 <button disabled={state === "sending"} className="flex w-full items-center justify-center gap-3 bg-accent px-6 py-4 text-xs font-bold tracking-[.16em] text-black transition hover:bg-white disabled:opacity-60">
                   {state === "sending" ? "ENVIANDO..." : "QUERO ME CADASTRAR"} <Arrow />
