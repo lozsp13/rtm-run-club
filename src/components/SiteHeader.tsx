@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { SHOW_PRODUCTS, WHATSAPP_URL } from "./ui";
+import { SHOW_PRODUCTS } from "./ui";
 
 const LINKS = [
   { label: "TREINOS", href: "/#treinos" },
@@ -25,7 +25,7 @@ export default function SiteHeader() {
           ))}
         </nav>
         <div className="flex items-center gap-5">
-          <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className="hidden bg-accent px-5 py-3 text-[11px] font-bold tracking-[.14em] text-black transition hover:bg-white sm:block">
+          <a href="/cadastro" className="hidden bg-accent px-5 py-3 text-[11px] font-bold tracking-[.14em] text-black transition hover:bg-white sm:block">
             CORRA COM A GENTE
           </a>
           <button
@@ -47,6 +47,9 @@ export default function SiteHeader() {
               {l.label}
             </a>
           ))}
+          <a className="mt-6 block bg-accent px-5 py-4 text-center text-xs font-bold tracking-[.16em] text-black" href="/cadastro" onClick={() => setMenuOpen(false)}>
+            CORRA COM A GENTE
+          </a>
         </nav>
       )}
     </header>
